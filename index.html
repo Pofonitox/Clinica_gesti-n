@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Composición: barra lateral con módulos + área de trabajo. En teléfono la barra pasa arriba.
-   Los códigos clínicos (DNI, historia, CMP) van en monoespaciada, como en una ficha impresa. */
 :root{
   --bg:#EEF3F2; --surface:#FFFFFF; --surface2:#E4ECEA; --ink:#10282A; --muted:#566B6C; --line:#D0DEDB;
   --accent:#0A6B6B; --accent-ink:#FFFFFF; --accent-soft:#D3EAE6;
@@ -45,8 +43,6 @@ button,input,select{font:inherit}
 .muted{color:var(--muted)}
 small{color:var(--muted);font-size:12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* Estructura */
 .shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
 .side{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;gap:10px;align-items:center}
@@ -69,8 +65,6 @@ h1{font-size:clamp(25px,4vw,34px);line-height:1.1;font-weight:700}
 .notice{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-weight:500}
 .info{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .info .row{display:flex;gap:8px;flex-wrap:wrap}
-
-/* Controles */
 .btn{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer}
 .btn:hover{background:var(--surface2)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -89,8 +83,6 @@ input.mono{font-size:14px}
 .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500;font-size:13px;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .count{color:var(--muted);font-size:13px;margin-left:auto}
-
-/* Tablas */
 .scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:640px}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -107,8 +99,6 @@ td select{padding:5px 8px;width:auto}
 .b-warn{background:var(--warn-soft);color:var(--warn)}
 .b-bad{background:var(--bad-soft);color:var(--bad)}
 .b-blood{background:var(--bad-soft);color:var(--bad);font-family:var(--f-mono)}
-
-/* Inicio */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .tile b{display:block;font-family:var(--f-disp);font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
@@ -127,35 +117,22 @@ td select{padding:5px 8px;width:auto}
 .when b{display:block;font-size:14px}
 .item small{display:block}
 .empty-note{color:var(--muted);padding:8px 0}
-
-/* Ventanas */
 .backdrop{position:fixed;inset:0;background:rgba(5,15,16,.6);display:grid;place-items:center;z-index:50;overflow:auto;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px}
 .modal h2{font-size:21px;margin-bottom:14px}
 .mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .err{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:9px 12px;margin:0 0 12px;font-weight:500}
-.rolesf{border:0;padding:0;margin:0 0 12px}
-.rolesf legend{font-weight:600;font-size:13px;padding:0;margin-bottom:6px}
-.roles{display:flex;gap:8px;flex-wrap:wrap}
-.seg{position:relative;flex:1;min-width:110px}
-.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.seg span{display:block;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14px}
-.seg input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .sub{border:1px solid var(--line);border-radius:10px;padding:12px 12px 0;margin-bottom:12px;background:var(--bg)}
 .sub h3{font-size:14px;margin-bottom:10px}
 .sub input,.sub select{background:var(--surface)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-weight:500;max-width:calc(100% - 32px)}
-
-/* Ingreso */
 .login-wrap{min-height:calc(100dvh - 40px);display:grid;place-items:center}
 .login{width:min(410px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
 .login .brand{margin-bottom:20px}
 .login h1{font-size:26px;margin-bottom:4px}
 .login .demo{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
 .login .demo .row{display:flex;gap:8px;flex-wrap:wrap}
-
 @media (max-width:820px){
   .shell{grid-template-columns:minmax(0,1fr);gap:16px}
   .side{position:static;gap:12px}
@@ -166,29 +143,24 @@ td select{padding:5px 8px;width:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-
 </head>
 <body>
 <div id="app"></div>
-
 <script>
 (function(){
 "use strict";
 const GRUPOS=["O+","O-","A+","A-","B+","B-","AB+","AB-"];
 const ESPECIALIDADES=["Medicina General","Pediatría","Ginecología","Cardiología","Dermatología","Traumatología","Odontología","Otra"];
 const ESTADOS=["Programada","Atendida","Cancelada"];
-const VISTAS=["inicio","personas","pacientes","medicos","citas"];
+const VISTAS=["inicio","pacientes","medicos","citas"];
 const KEY="gestion-clinica-v1";
 const USERS={admin:{clave:"admin123",rol:"administrador"},consulta:{clave:"consulta123",rol:"consulta"}};
 let db=null, session=null, ui={view:"inicio",q:"",estado:"todas"};
-
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const esAdmin=()=>session&&session.rol==="administrador";
-
-/* ---------- Datos ---------- */
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.personas)&&Array.isArray(d.citas))return d}}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 function vacio(){return {seq:100,demo:false,personas:[],pacientes:[],medicos:[],citas:[]}}
@@ -237,8 +209,6 @@ function sugerirHC(){
   let max=0;db.pacientes.forEach(p=>{const m=/^HC-(\d+)$/i.exec(p.codigo);if(m)max=Math.max(max,+m[1])});
   return "HC-"+String(max+1).padStart(4,"0");
 }
-
-/* ---------- Validaciones ---------- */
 function valPersona(d,selfId){
   const dni=(d.dni||"").trim(),nom=(d.nombres||"").trim(),ape=(d.apellidos||"").trim(),tel=(d.tel||"").trim();
   if(!dni)return "El campo DNI es obligatorio.";
@@ -271,8 +241,6 @@ function conflictoCita(c,selfId){
   if(otras.some(x=>x.pacienteId===c.pacienteId))return "Ese paciente ya tiene otra cita a la misma fecha y hora.";
   return "";
 }
-
-/* ---------- Utilidades de interfaz ---------- */
 function toast(msg){
   const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;
   document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
@@ -319,75 +287,47 @@ const camposPaciente=(p)=>
 const camposMedico=(m)=>
   campo("cmp","CMP",{req:1,mono:1,ph:"45678",inputmode:"numeric",max:6,value:m?m.cmp:"",hint:"Colegio Médico del Perú, de 4 a 6 dígitos."})
  +campo("esp","Especialidad",{req:1,opts:ESPECIALIDADES,value:m?m.esp:""});
-
-/* ---------- Ventanas de formulario ---------- */
-function modalPersona(p){
-  const nuevo=!p;p=p||{};
-  const roles=nuevo?'<fieldset class="rolesf"><legend>Registrar como</legend><div class="roles">'
-    +["Solo persona","Paciente","Médico"].map((r,i)=>'<label class="seg"><input type="radio" name="rol" value="'+r+'"'+(i===0?" checked":"")+'><span>'+r+'</span></label>').join("")
-    +'</div></fieldset><div id="blk-pac" class="sub" hidden><h3>Datos de paciente</h3>'+camposPaciente()+'</div>'
-    +'<div id="blk-med" class="sub" hidden><h3>Datos de médico</h3>'+camposMedico()+'</div>':"";
-  const f=modal({titulo:nuevo?"Nueva persona":"Editar persona",cuerpo:
-    campo("dni","DNI",{req:1,mono:1,ph:"8 dígitos",inputmode:"numeric",max:8,value:p.dni})
-   +campo("nombres","Nombres",{req:1,value:p.nombres})
-   +campo("apellidos","Apellidos",{req:1,value:p.apellidos})
-   +campo("nac","Fecha de nacimiento",{type:"date",value:p.nac})
-   +campo("tel","Teléfono",{inputmode:"tel",max:9,value:p.tel,ph:"987654321"})
-   +campo("dir","Dirección",{value:p.dir})+roles,
-   onSubmit:d=>{
-    let e=valPersona(d,p.id);if(e)return e;
-    if(nuevo){
-      if(d.rol==="Paciente"){e=valPaciente(d);if(e)return e}
-      if(d.rol==="Médico"){e=valMedico(d);if(e)return e}
-      const id=++db.seq;
-      db.personas.push({id,dni:d.dni.trim(),nombres:d.nombres.trim(),apellidos:d.apellidos.trim(),nac:d.nac||"",tel:(d.tel||"").trim(),dir:(d.dir||"").trim()});
-      if(d.rol==="Paciente")db.pacientes.push({id:++db.seq,personaId:id,codigo:d.codigo.trim(),grupo:d.grupo||"",alergias:(d.alergias||"").trim()});
-      if(d.rol==="Médico")db.medicos.push({id:++db.seq,personaId:id,cmp:d.cmp.trim(),esp:d.esp});
-      toast(d.rol==="Solo persona"?"Persona registrada":"Persona registrada como "+d.rol.toLowerCase());
-    }else{
-      Object.assign(p,{dni:d.dni.trim(),nombres:d.nombres.trim(),apellidos:d.apellidos.trim(),nac:d.nac||"",tel:(d.tel||"").trim(),dir:(d.dir||"").trim()});
-      toast("Cambios guardados");
-    }
-    save();return "";
-  }});
-  if(nuevo)f.querySelectorAll("input[name=rol]").forEach(r=>r.addEventListener("change",()=>{
-    const v=f.querySelector("input[name=rol]:checked").value;
-    $("#blk-pac").hidden=v!=="Paciente";$("#blk-med").hidden=v!=="Médico";
-  }));
+const camposPersona=p=>
+  campo("dni","DNI",{req:1,mono:1,ph:"8 dígitos",inputmode:"numeric",max:8,value:p.dni})
+ +campo("nombres","Nombres",{req:1,value:p.nombres})
+ +campo("apellidos","Apellidos",{req:1,value:p.apellidos})
+ +campo("nac","Fecha de nacimiento",{type:"date",value:p.nac})
+ +campo("tel","Teléfono",{inputmode:"tel",max:9,value:p.tel,ph:"987654321"})
+ +campo("dir","Dirección",{value:p.dir});
+const datosPersona=d=>({dni:d.dni.trim(),nombres:d.nombres.trim(),apellidos:d.apellidos.trim(),nac:d.nac||"",tel:(d.tel||"").trim(),dir:(d.dir||"").trim()});
+function guardarPersona(d,ex){
+  const datos=datosPersona(d);
+  if(ex){Object.assign(ex,datos);return ex.id}
+  const id=++db.seq;db.personas.push(Object.assign({id},datos));return id;
 }
-function opcionesSinRol(lista){
-  return db.personas.filter(p=>!lista.some(x=>x.personaId===p.id)).sort((a,b)=>nombre(a).localeCompare(nombre(b)))
-    .map(p=>({v:p.id,l:p.dni+"  "+nombre(p)}));
+function limpiarPersona(pid){
+  if(!db.pacientes.some(x=>x.personaId===pid)&&!db.medicos.some(x=>x.personaId===pid))db.personas=db.personas.filter(x=>x.id!==pid);
 }
 function modalPaciente(pa){
-  const nuevo=!pa;
-  let sel="";
-  if(nuevo){
-    const opc=opcionesSinRol(db.pacientes);
-    if(!opc.length){toast("Todas las personas ya son pacientes. Registre una persona nueva.");return}
-    sel=campo("persona","Persona",{req:1,opts:opc});
-  }else sel='<p><b>'+esc(nombrePac(pa))+'</b><br><small>DNI '+esc(persona(pa.personaId).dni)+'</small></p>';
-  modal({titulo:nuevo?"Nuevo paciente":"Editar paciente",cuerpo:sel+camposPaciente(pa),onSubmit:d=>{
-    if(nuevo&&!d.persona)return "Seleccione una persona.";
-    const e=valPaciente(d,pa&&pa.id);if(e)return e;
-    if(nuevo){db.pacientes.push({id:++db.seq,personaId:+d.persona,codigo:d.codigo.trim(),grupo:d.grupo||"",alergias:(d.alergias||"").trim()});toast("Paciente registrado")}
-    else{Object.assign(pa,{codigo:d.codigo.trim(),grupo:d.grupo||"",alergias:(d.alergias||"").trim()});toast("Cambios guardados")}
+  const nuevo=!pa,per=nuevo?{}:persona(pa.personaId);
+  modal({titulo:nuevo?"Nuevo paciente":"Editar paciente",cuerpo:camposPersona(per)+'<div class="sub"><h3>Datos clínicos</h3>'+camposPaciente(pa)+'</div>',onSubmit:d=>{
+    const ex=nuevo?db.personas.find(p=>p.dni===(d.dni||"").trim()):per;
+    let e=valPersona(d,ex&&ex.id);if(e)return e;
+    if(nuevo&&ex&&db.pacientes.some(x=>x.personaId===ex.id))return "Esa persona ya está registrada como paciente.";
+    e=valPaciente(d,pa&&pa.id);if(e)return e;
+    const pid=guardarPersona(d,ex);
+    const cli={codigo:d.codigo.trim(),grupo:d.grupo||"",alergias:(d.alergias||"").trim()};
+    if(nuevo){db.pacientes.push(Object.assign({id:++db.seq,personaId:pid},cli));toast("Paciente registrado")}
+    else{Object.assign(pa,cli);toast("Cambios guardados")}
     save();return "";
   }});
 }
 function modalMedico(m){
-  const nuevo=!m;
-  let sel="";
-  if(nuevo){
-    const opc=opcionesSinRol(db.medicos);
-    if(!opc.length){toast("Todas las personas ya son médicos. Registre una persona nueva.");return}
-    sel=campo("persona","Persona",{req:1,opts:opc});
-  }else sel='<p><b>'+esc(nombreMed(m))+'</b><br><small>DNI '+esc(persona(m.personaId).dni)+'</small></p>';
-  modal({titulo:nuevo?"Nuevo médico":"Editar médico",cuerpo:sel+camposMedico(m),onSubmit:d=>{
-    if(nuevo&&!d.persona)return "Seleccione una persona.";
-    const e=valMedico(d,m&&m.id);if(e)return e;
-    if(nuevo){db.medicos.push({id:++db.seq,personaId:+d.persona,cmp:d.cmp.trim(),esp:d.esp});toast("Médico registrado")}
-    else{Object.assign(m,{cmp:d.cmp.trim(),esp:d.esp});toast("Cambios guardados")}
+  const nuevo=!m,per=nuevo?{}:persona(m.personaId);
+  modal({titulo:nuevo?"Nuevo médico":"Editar médico",cuerpo:camposPersona(per)+'<div class="sub"><h3>Datos profesionales</h3>'+camposMedico(m)+'</div>',onSubmit:d=>{
+    const ex=nuevo?db.personas.find(p=>p.dni===(d.dni||"").trim()):per;
+    let e=valPersona(d,ex&&ex.id);if(e)return e;
+    if(nuevo&&ex&&db.medicos.some(x=>x.personaId===ex.id))return "Esa persona ya está registrada como médico.";
+    e=valMedico(d,m&&m.id);if(e)return e;
+    const pid=guardarPersona(d,ex);
+    const pro={cmp:d.cmp.trim(),esp:d.esp};
+    if(nuevo){db.medicos.push(Object.assign({id:++db.seq,personaId:pid},pro));toast("Médico registrado")}
+    else{Object.assign(m,pro);toast("Cambios guardados")}
     save();return "";
   }});
 }
@@ -407,19 +347,15 @@ function modalCita(){
     c.id=++db.seq;db.citas.push(c);save();toast("Cita agendada");return "";
   }});
 }
-
-/* ---------- Vistas ---------- */
 const ICON={
   inicio:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
-  personas:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M16 5.2a3.2 3.2 0 010 5.6M21 20c-.3-2.4-1.5-4.2-3.4-5"/>',
   pacientes:'<path d="M12 21s-8-4.8-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6.2-8 11-8 11z"/>',
   medicos:'<path d="M6 3v6a4 4 0 008 0V3M10 13v2a5 5 0 0010 0v-1"/><circle cx="20" cy="12" r="2"/>',
   citas:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
 };
 const svg=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
-const NAV=[["inicio","Inicio"],["personas","Personas"],["pacientes","Pacientes"],["medicos","Médicos"],["citas","Citas"]];
-const total=k=>k==="personas"?db.personas.length:k==="pacientes"?db.pacientes.length:k==="medicos"?db.medicos.length:k==="citas"?db.citas.filter(c=>c.estado==="Programada").length:"";
-
+const NAV=[["inicio","Inicio"],["pacientes","Pacientes"],["medicos","Médicos"],["citas","Citas"]];
+const total=k=>k==="pacientes"?db.pacientes.length:k==="medicos"?db.medicos.length:k==="citas"?db.citas.filter(c=>c.estado==="Programada").length:"";
 function sideHtml(){
   return '<aside class="side"><div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></div><div><b>Gestión Clínica</b><small>Prototipo integral</small></div></div>'
    +'<nav class="nav" aria-label="Módulos">'+NAV.map(n=>'<button data-act="nav" data-v="'+n[0]+'"'+(ui.view===n[0]?' aria-current="page"':"")+'>'+svg(n[0])+n[1]+(n[0]!=="inicio"?'<em>'+total(n[0])+'</em>':"")+'</button>').join("")+'</nav>'
@@ -439,10 +375,10 @@ function vInicio(){
   const maxG=Math.max(1,...porG.map(x=>x[1]));
   const esp={};db.medicos.forEach(m=>{esp[m.esp]=(esp[m.esp]||0)+1});
   const espA=Object.entries(esp).sort((a,b)=>b[1]-a[1]);const maxE=Math.max(1,...espA.map(x=>x[1]));
-  const demo=db.demo?'<div class="info"><span>Está viendo <b>datos de ejemplo</b> con personas ficticias.'+(esAdmin()?" Puede restablecerlos o empezar con el sistema vacío.":"")+'</span>'
+  const demo=db.demo?'<div class="info"><span>Está viendo <b>datos de ejemplo</b> con registros ficticios.'+(esAdmin()?" Puede restablecerlos o empezar con el sistema vacío.":"")+'</span>'
     +(esAdmin()?'<span class="row"><button class="btn sm" data-act="reset-demo">Restablecer ejemplos</button><button class="btn sm danger" data-act="vaciar">Vaciar todo</button></span>':"")+'</div>':"";
   return head("Panel de la clínica","Resumen de registros y agenda del día.")+demo
-   +'<div class="tiles"><div class="tile"><b>'+db.personas.length+'</b><span>Personas registradas</span></div><div class="tile"><b>'+db.pacientes.length+'</b><span>Pacientes</span></div><div class="tile"><b>'+db.medicos.length+'</b><span>Médicos</span></div><div class="tile"><b>'+citasHoy+'</b><span>Citas programadas hoy</span></div></div>'
+   +'<div class="tiles"><div class="tile"><b>'+db.pacientes.length+'</b><span>Pacientes</span></div><div class="tile"><b>'+db.medicos.length+'</b><span>Médicos</span></div><div class="tile"><b>'+citasHoy+'</b><span>Citas programadas hoy</span></div></div>'
    +'<div class="grid2"><section class="card"><h2>Próximas citas</h2>'
    +(prox.length?'<div class="list">'+prox.map(c=>'<div class="item"><div class="when"><b>'+esc(fmtFecha(c.fecha))+'</b><span class="mono">'+esc(c.hora)+'</span></div><div><b>'+esc(nombrePac(paciente(c.pacienteId)))+'</b><small>con '+esc(nombreMed(medico(c.medicoId)))+' · '+esc((medico(c.medicoId)||{}).esp||"")+'</small>'+(c.motivo?'<small>'+esc(c.motivo)+'</small>':"")+'</div></div>').join("")+'</div>'
      :'<p class="empty-note">No hay citas programadas. Agéndelas desde el módulo Citas.</p>')+'</section>'
@@ -450,36 +386,24 @@ function vInicio(){
    +porG.map(x=>'<div class="brow"><span class="mono">'+x[0]+'</span><div class="track"><div class="fill" style="width:'+(x[1]/maxG*100)+'%"></div></div><span class="n">'+x[1]+'</span></div>').join("")+'</div></section></div>'
    +'<div class="grid2"><section class="card"><h2>Médicos por especialidad</h2>'
    +(espA.length?'<div class="bars" style="--lw:130px">'+espA.map(x=>'<div class="brow"><span>'+esc(x[0])+'</span><div class="track"><div class="fill" style="width:'+(x[1]/maxE*100)+'%"></div></div><span class="n">'+x[1]+'</span></div>').join("")+'</div>':'<p class="empty-note">Aún no hay médicos registrados.</p>')+'</section>'
-   +'<section class="card"><h2>Sobre este prototipo</h2><p style="margin:0 0 8px">Centraliza personas, pacientes y médicos en una sola estructura, valida los campos obligatorios y evita registros duplicados por DNI, código de historia y CMP.</p><p style="margin:0" class="muted">Los datos se guardan solo en este navegador. Una implementación real requeriría revisar las normas de privacidad y protección de datos de salud.</p></section></div>';
-}
-function rolesDe(p){
-  const r=[];if(db.pacientes.some(x=>x.personaId===p.id))r.push('<span class="badge b-pac">Paciente</span>');
-  if(db.medicos.some(x=>x.personaId===p.id))r.push('<span class="badge b-med">Médico</span>');
-  return r.join(" ")||'<span class="muted">Solo persona</span>';
+   +'<section class="card"><h2>Sobre este prototipo</h2><p style="margin:0 0 8px">Centraliza pacientes y médicos con sus datos personales, valida los campos obligatorios y evita registros duplicados por DNI, código de historia y CMP.</p><p style="margin:0" class="muted">Los datos se guardan solo en este navegador. Una implementación real requeriría revisar las normas de privacidad y protección de datos de salud.</p></section></div>';
 }
 const btnA=(act,id,txt,cls)=>'<button class="btn sm '+(cls||"")+'" data-act="'+act+'" data-id="'+id+'">'+txt+'</button>';
 const actCell=(e,d)=>esAdmin()?'<td class="act">'+btnA(e[0],e[1],"Editar")+(d?" "+btnA(d[0],d[1],"Eliminar","danger"):"")+'</td>':"";
-
-/* Cada módulo define columnas, filas y cómo buscar. */
+const sub=p=>{const t=[edad(p.nac),p.dir].filter(Boolean).join(" · ");return t?'<small>'+esc(t)+'</small>':""};
 const MOD={
-  personas:{cols:["DNI","Persona","Roles","Teléfono","Edad"],
-    todo:()=>db.personas.slice().sort((a,b)=>nombre(a).localeCompare(nombre(b))),
-    texto:p=>[p.dni,p.nombres,p.apellidos,p.tel],
-    fila:p=>'<td class="mono">'+esc(p.dni)+'</td><td><b>'+esc(nombre(p))+'</b>'+(p.dir?'<small>'+esc(p.dir)+'</small>':"")+'</td><td>'+rolesDe(p)+'</td><td class="mono">'+esc(p.tel||"")+'</td><td>'+esc(edad(p.nac))+'</td>'
-      +actCell(["edit-persona",p.id],["del-persona",p.id]),
-    vacio:"Todavía no hay personas. Use «Nueva persona» para registrar la primera."},
-  pacientes:{cols:["Historia","Paciente","DNI","Grupo","Alergias","Citas"],
+  pacientes:{cols:["Historia","Paciente","DNI","Teléfono","Grupo","Alergias","Citas"],
     todo:()=>db.pacientes.slice().sort((a,b)=>nombrePac(a).localeCompare(nombrePac(b))),
-    texto:p=>{const x=persona(p.personaId);return [p.codigo,x.dni,x.nombres,x.apellidos,p.alergias]},
-    fila:p=>'<td class="mono">'+esc(p.codigo)+'</td><td><b>'+esc(nombrePac(p))+'</b></td><td class="mono">'+esc(persona(p.personaId).dni)+'</td><td>'+(p.grupo?'<span class="badge b-blood">'+esc(p.grupo)+'</span>':"")+'</td><td>'+esc(p.alergias||"")+'</td><td>'+db.citas.filter(c=>c.pacienteId===p.id&&c.estado==="Programada").length+'</td>'
-      +actCell(["edit-pac",p.id],["del-pac",p.id]),
-    vacio:"No hay pacientes. Registre uno con «Nuevo paciente» o al crear una persona."},
-  medicos:{cols:["CMP","Médico","Especialidad","DNI","Citas"],
+    texto:p=>{const x=persona(p.personaId);return [p.codigo,x.dni,x.nombres,x.apellidos,x.tel,p.alergias]},
+    fila:p=>{const x=persona(p.personaId);return '<td class="mono">'+esc(p.codigo)+'</td><td><b>'+esc(nombrePac(p))+'</b>'+sub(x)+'</td><td class="mono">'+esc(x.dni)+'</td><td class="mono">'+esc(x.tel||"")+'</td><td>'+(p.grupo?'<span class="badge b-blood">'+esc(p.grupo)+'</span>':"")+'</td><td>'+esc(p.alergias||"")+'</td><td>'+db.citas.filter(c=>c.pacienteId===p.id&&c.estado==="Programada").length+'</td>'
+      +actCell(["edit-pac",p.id],["del-pac",p.id])},
+    vacio:"No hay pacientes. Registre el primero con «Nuevo paciente»."},
+  medicos:{cols:["CMP","Médico","Especialidad","DNI","Teléfono","Citas"],
     todo:()=>db.medicos.slice().sort((a,b)=>nombreMed(a).localeCompare(nombreMed(b))),
-    texto:m=>{const x=persona(m.personaId);return [m.cmp,x.dni,x.nombres,x.apellidos,m.esp]},
-    fila:m=>'<td class="mono">'+esc(m.cmp)+'</td><td><b>'+esc(nombreMed(m))+'</b></td><td>'+esc(m.esp)+'</td><td class="mono">'+esc(persona(m.personaId).dni)+'</td><td>'+db.citas.filter(c=>c.medicoId===m.id&&c.estado==="Programada").length+'</td>'
-      +actCell(["edit-med",m.id],["del-med",m.id]),
-    vacio:"No hay médicos. Registre uno con «Nuevo médico» o al crear una persona."},
+    texto:m=>{const x=persona(m.personaId);return [m.cmp,x.dni,x.nombres,x.apellidos,x.tel,m.esp]},
+    fila:m=>{const x=persona(m.personaId);return '<td class="mono">'+esc(m.cmp)+'</td><td><b>'+esc(nombreMed(m))+'</b>'+sub(x)+'</td><td>'+esc(m.esp)+'</td><td class="mono">'+esc(x.dni)+'</td><td class="mono">'+esc(x.tel||"")+'</td><td>'+db.citas.filter(c=>c.medicoId===m.id&&c.estado==="Programada").length+'</td>'
+      +actCell(["edit-med",m.id],["del-med",m.id])},
+    vacio:"No hay médicos. Registre el primero con «Nuevo médico»."},
   citas:{cols:["Fecha y hora","Paciente","Médico","Motivo","Estado"],
     todo:()=>db.citas.filter(c=>ui.estado==="todas"||c.estado===ui.estado).sort(cmpCita),
     texto:c=>[nombrePac(paciente(c.pacienteId)),nombreMed(medico(c.medicoId)),c.motivo],
@@ -499,7 +423,6 @@ function filas(){
     html:f.length?f.map(x=>'<tr>'+m.fila(x)+'</tr>').join(""):'<tr><td class="empty" colspan="'+ncol+'">'+(q?"Ningún registro coincide con «"+esc(ui.q.trim())+"».":m.vacio)+'</td></tr>'};
 }
 const CONF={
-  personas:["Personas","Datos personales de todos los registrados en la clínica.",'<button class="btn primary" data-act="nueva-persona">Nueva persona</button>'],
   pacientes:["Pacientes","Historias y datos clínicos básicos.",'<button class="btn primary" data-act="nuevo-pac">Nuevo paciente</button>'],
   medicos:["Médicos","Profesionales con su colegiatura y especialidad.",'<button class="btn primary" data-act="nuevo-med">Nuevo médico</button>'],
   citas:["Citas","Agenda de consultas. No se permiten dos citas del mismo médico a la misma hora.",'<button class="btn primary" data-act="nueva-cita">Nueva cita</button>']
@@ -524,8 +447,6 @@ function render(){
   root.innerHTML='<div class="shell">'+sideHtml()+'<main class="main" id="main">'+(ui.view==="inicio"?vInicio():vModulo())+'</main></div>';
 }
 function irA(v){ui.view=v;ui.q="";ui.estado="todas";try{if(location.hash!=="#"+v)location.hash=v}catch(e){}render();window.scrollTo(0,0)}
-
-/* ---------- Copia de seguridad (exportar e importar) ---------- */
 function exportar(){
   try{
     const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
@@ -558,7 +479,7 @@ function importarArchivo(input){
     let d=null,e="";
     try{d=JSON.parse(r.result);e=validarCopia(d)}catch(x){e="El archivo no es una copia válida (no se pudo leer)."}
     if(e){modal({titulo:"No se pudo cargar la copia",cuerpo:"<p>"+esc(e)+"</p>",boton:"Entendido",onSubmit:()=>""});return}
-    confirmar("Cargar copia","Se reemplazarán todos los datos actuales por los del archivo ("+d.personas.length+" personas, "+d.pacientes.length+" pacientes, "+d.medicos.length+" médicos, "+d.citas.length+" citas).","Cargar",()=>{
+    confirmar("Cargar copia","Se reemplazarán todos los datos actuales por los del archivo ("+d.pacientes.length+" pacientes, "+d.medicos.length+" médicos, "+d.citas.length+" citas).","Cargar",()=>{
       const max=[].concat(d.personas,d.pacientes,d.medicos,d.citas).reduce((m,x)=>Math.max(m,x.id),0);
       db={seq:Math.max(max,Number.isInteger(d.seq)?d.seq:0),demo:false,personas:d.personas,pacientes:d.pacientes,medicos:d.medicos,citas:d.citas};
       save();toast("Copia cargada");
@@ -567,8 +488,6 @@ function importarArchivo(input){
   r.onerror=()=>toast("No se pudo leer el archivo.");
   r.readAsText(f);
 }
-
-/* ---------- Eventos ---------- */
 document.addEventListener("click",ev=>{
   if(ev.target.id==="modal"){closeModal();return}
   const b=ev.target.closest("[data-act]");if(!b)return;
@@ -586,25 +505,18 @@ document.addEventListener("click",ev=>{
   if(!esAdmin())return;
   if(a==="exportar")exportar();
   else if(a==="importar"){const i=$("#f-import");if(i)i.click()}
-  else if(a==="nueva-persona")modalPersona();
-  else if(a==="edit-persona")modalPersona(persona(id));
-  else if(a==="del-persona"){const p=persona(id);confirmar("Eliminar persona","Se eliminará a "+nombre(p)+" junto con su registro de paciente o médico y sus citas. Esta acción no se puede deshacer.","Eliminar",()=>{
-    const pas=db.pacientes.filter(x=>x.personaId===id).map(x=>x.id),ms=db.medicos.filter(x=>x.personaId===id).map(x=>x.id);
-    db.citas=db.citas.filter(c=>!pas.includes(c.pacienteId)&&!ms.includes(c.medicoId));
-    db.pacientes=db.pacientes.filter(x=>x.personaId!==id);db.medicos=db.medicos.filter(x=>x.personaId!==id);
-    db.personas=db.personas.filter(x=>x.id!==id);save();toast("Persona eliminada")})}
   else if(a==="nuevo-pac")modalPaciente();
   else if(a==="edit-pac")modalPaciente(paciente(id));
-  else if(a==="del-pac"){const p=paciente(id);confirmar("Quitar como paciente","Se eliminará la historia "+p.codigo+" de "+nombrePac(p)+" y sus citas. La persona seguirá registrada.","Eliminar",()=>{
-    db.citas=db.citas.filter(c=>c.pacienteId!==id);db.pacientes=db.pacientes.filter(x=>x.id!==id);save();toast("Paciente eliminado")})}
+  else if(a==="del-pac"){const p=paciente(id);confirmar("Eliminar paciente","Se eliminará a "+nombrePac(p)+" (historia "+p.codigo+") junto con sus citas. Esta acción no se puede deshacer.","Eliminar",()=>{
+    const pid=p.personaId;db.citas=db.citas.filter(c=>c.pacienteId!==id);db.pacientes=db.pacientes.filter(x=>x.id!==id);limpiarPersona(pid);save();toast("Paciente eliminado")})}
   else if(a==="nuevo-med")modalMedico();
   else if(a==="edit-med")modalMedico(medico(id));
-  else if(a==="del-med"){const m=medico(id);confirmar("Quitar como médico","Se eliminará el CMP "+m.cmp+" de "+nombreMed(m)+" y sus citas. La persona seguirá registrada.","Eliminar",()=>{
-    db.citas=db.citas.filter(c=>c.medicoId!==id);db.medicos=db.medicos.filter(x=>x.id!==id);save();toast("Médico eliminado")})}
+  else if(a==="del-med"){const m=medico(id);confirmar("Eliminar médico","Se eliminará a "+nombreMed(m)+" (CMP "+m.cmp+") junto con sus citas. Esta acción no se puede deshacer.","Eliminar",()=>{
+    const pid=m.personaId;db.citas=db.citas.filter(c=>c.medicoId!==id);db.medicos=db.medicos.filter(x=>x.id!==id);limpiarPersona(pid);save();toast("Médico eliminado")})}
   else if(a==="nueva-cita")modalCita();
   else if(a==="del-cita")confirmar("Eliminar cita","Se eliminará esta cita de la agenda.","Eliminar",()=>{db.citas=db.citas.filter(c=>c.id!==id);save();toast("Cita eliminada")});
   else if(a==="reset-demo")confirmar("Restablecer ejemplos","Se reemplazarán todos los datos actuales por los datos de ejemplo.","Restablecer",()=>{db=seed();save();toast("Datos de ejemplo restablecidos")});
-  else if(a==="vaciar")confirmar("Vaciar todo","Se borrarán todas las personas, pacientes, médicos y citas.","Vaciar",()=>{db=vacio();save();toast("Sistema vacío")});
+  else if(a==="vaciar")confirmar("Vaciar todo","Se borrarán todos los pacientes, médicos y citas.","Vaciar",()=>{db=vacio();save();toast("Sistema vacío")});
 });
 document.addEventListener("submit",ev=>{
   if(ev.target.id!=="login")return;
@@ -635,8 +547,6 @@ window.addEventListener("hashchange",()=>{
   const h=(location.hash||"").slice(1);
   if(session&&VISTAS.includes(h)&&h!==ui.view){ui.view=h;ui.q="";ui.estado="todas";render()}
 });
-
-/* ---------- Inicio ---------- */
 try{const t=localStorage.getItem("gc-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
 db=load();if(!db){db=seed();save()}
 render();

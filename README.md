@@ -4,8 +4,7 @@ Prototipo web del Proyecto Emprendedor "Diseño e Implementación de un Sistema 
 
 ## Qué hace
 
-- Registro, búsqueda, edición y eliminación de **personas**, **pacientes** y **médicos**.
-- Alta de una persona con su rol (paciente o médico) en una sola operación.
+- Registro, búsqueda, edición y eliminación de **pacientes** y **médicos**, cada uno con sus datos personales (DNI, nombres, teléfono, dirección).
 - **Citas** con control de choques de horario por médico y por paciente.
 - Panel de inicio con totales, próximas citas y gráficos.
 - Validaciones: DNI de 8 dígitos, CMP de 4 a 6 dígitos, sin duplicados de DNI, código de historia ni CMP.
@@ -30,3 +29,8 @@ Abrir `index.html` en cualquier navegador, o entrar a la página publicada con G
 - Es un prototipo académico: las contraseñas están en el código y no deben usarse en un sistema real.
 - Una implementación real requeriría revisar las normas de privacidad y protección de datos de salud.
 
+## Autores
+
+Lopez Fernandez, Haldair Manuel; Romero Tito, Jaldir Omar; Manrique Torres, Luis Alberto; Meza Tonico, Mario Jesús; Jauregui Almanza, Gimena Zarahit; Farro Arce, Gabriel Jeanpier.
+
+Docente: Mgtr. Blanco Vasquez, Keyla Elizabeth.
