@@ -1,36 +1,11 @@
-# Sistema de Gestión Clínica Integral (prototipo)
+# Sistema de Gestión Clínica Integral
 
-Prototipo web del Proyecto Emprendedor "Diseño e Implementación de un Sistema de Gestión Clínica Integral para la Optimización de Procesos Administrativos y Atención al Paciente" (Universidad César Vallejo, Ingeniería de Sistemas).
+Prototipo académico UCV. HTML, CSS, JavaScript, Supabase Auth y PostgreSQL.
 
-## Qué hace
+1. Ejecutar `configuracion_supabase.sql` en SQL Editor del proyecto ya configurado.
+2. Subir index.html, clinica_web.html, database.js y README.md al repositorio original.
+3. Iniciar sesión con admin o consulta y la contraseña creada en Supabase.
+4. Si se desea conservar registros del navegador anterior, usar Migrar datos locales desde la cuenta admin, únicamente cuando la base esté vacía. No borra el almacenamiento original.
+5. Probar registro de paciente, médico, cita, cambio de estado y eliminación con datos ficticios; verificar en Table Editor y desde otro equipo. Comprobar que consulta no pueda modificar.
 
-- Registro, búsqueda, edición y eliminación de **pacientes** y **médicos**, cada uno con sus datos personales (DNI, nombres, teléfono, dirección).
-- **Citas** con control de choques de horario por médico y por paciente.
-- Panel de inicio con totales, próximas citas y gráficos.
-- Validaciones: DNI de 8 dígitos, CMP de 4 a 6 dígitos, sin duplicados de DNI, código de historia ni CMP.
-- Control de acceso por rol: administrador (todo) y consulta (solo lectura).
-- **Copia de seguridad:** el administrador puede descargar todos los datos en un archivo `.json` ("Descargar copia") y cargarlo en otro equipo o navegador ("Cargar copia"), lo que permite llevar los registros de una PC a otra.
-
-## Cuentas de prueba
-
-| Usuario  | Contraseña    | Rol           |
-|----------|---------------|---------------|
-| admin    | admin123      | Administrador |
-| consulta | consulta123   | Consulta      |
-
-## Uso
-
-Abrir `index.html` en cualquier navegador, o entrar a la página publicada con GitHub Pages.
-
-## Importante
-
-- Los datos se guardan **solo en el navegador** de quien usa la página (no hay servidor).
-- Los datos iniciales son **ficticios**. No ingresar datos reales de pacientes.
-- Es un prototipo académico: las contraseñas están en el código y no deben usarse en un sistema real.
-- Una implementación real requeriría revisar las normas de privacidad y protección de datos de salud.
-
-## Autores
-
-Lopez Fernandez, Haldair Manuel; Romero Tito, Jaldir Omar; Manrique Torres, Luis Alberto; Meza Tonico, Mario Jesús; Jauregui Almanza, Gimena Zarahit; Farro Arce, Gabriel Jeanpier.
-
-Docente: Mgtr. Blanco Vasquez, Keyla Elizabeth.
+La página principal conserva el diseño y los módulos existentes. La ruta antigua clinica_web.html redirige a index.html para evitar mantener dos versiones distintas. Los cambios se guardan por RPC transaccional, con control de versión para evitar sobrescrituras concurrentes. Actualizar datos o navegar a otro módulo vuelve a consultar la nube. La importación JSON puede ser rechazada por restricciones de integridad; no se aplicarán cambios parciales. No ingresar datos clínicos reales. Desactivar el registro público en Authentication si no se requiere.

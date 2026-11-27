@@ -156,15 +156,33 @@ const ESPECIALIDADES=["Medicina General","Pediatría","Ginecología","Cardiolog�
 const ESTADOS=["Programada","Atendida","Cancelada"];
 const VISTAS=["inicio","pacientes","medicos","citas"];
 const KEY="gestion-clinica-v1";
-const USERS={admin:{clave:"admin123",rol:"administrador"},consulta:{clave:"consulta123",rol:"consulta"}};
-let db=null, session=null, ui={view:"inicio",q:"",estado:"todas"};
+let db=null, session=null, dirty=false, busy=false, version=null, ui={view:"inicio",q:"",estado:"todas"};
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const esAdmin=()=>session&&session.rol==="administrador";
+let pendingToast="";
+async function refreshCloud(){
+  const r=await window.clinicaCloud.read(); db=r.data; version=r.version;
+}
+async function persist(){
+  if(!dirty)return;
+  const r=await window.clinicaCloud.write(db,version); db=r.data;version=r.version;dirty=false;
+}
+async function recover(before,err){
+  db=before;dirty=false;pendingToast="";
+  try{await refreshCloud()}catch(e){}
+  busy=false;render();toast("No se guardaron los cambios: "+(err.message||err));
+}
+async function enterCloud(){
+  const profile=await window.clinicaCloud.profile();
+  await refreshCloud();session=profile;
+  const h=(location.hash||"").slice(1);ui.view=VISTAS.includes(h)?h:"inicio";
+  render();
+}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.personas)&&Array.isArray(d.citas))return d}}catch(e){}return null}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function save(){dirty=true;}
 function vacio(){return {seq:100,demo:false,personas:[],pacientes:[],medicos:[],citas:[]}}
 function seed(){
   const t=new Date();
@@ -244,6 +262,7 @@ function conflictoCita(c,selfId){
   return "";
 }
 function toast(msg){
+  if(busy){pendingToast=msg;return;}
   const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;
   document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
 }
@@ -256,11 +275,15 @@ function modal(o){
     +'<button class="btn primary'+(o.peligro?" danger solid":"")+'" type="submit">'+esc(o.boton||"Guardar")+'</button></div></form></div>';
   document.body.appendChild(w);
   const f=$("#mform");
-  f.addEventListener("submit",ev=>{
-    ev.preventDefault();
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault(); if(busy)return;
     const data={};new FormData(f).forEach((v,k)=>{data[k]=v});
-    const e=o.onSubmit(data);
-    if(e){const m=$("#merr");m.textContent=e;m.hidden=false}else{closeModal();render()}
+    const before=structuredClone(db);busy=true;pendingToast="";
+    try{
+      const e=o.onSubmit(data);
+      if(e){busy=false;const m=$("#merr");m.textContent=e;m.hidden=false;return;}
+      await persist();busy=false;closeModal();render();if(pendingToast)toast(pendingToast);
+    }catch(err){closeModal();await recover(before,err)}
   });
   const first=f.querySelector("input:not([type=radio]),select");if(first)first.focus();
   return f;
@@ -362,8 +385,8 @@ function sideHtml(){
   return '<aside class="side"><div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></div><div><b>Gestión Clínica</b><small>Prototipo integral</small></div></div>'
    +'<nav class="nav" aria-label="Módulos">'+NAV.map(n=>'<button data-act="nav" data-v="'+n[0]+'"'+(ui.view===n[0]?' aria-current="page"':"")+'>'+svg(n[0])+n[1]+(n[0]!=="inicio"?'<em>'+total(n[0])+'</em>':"")+'</button>').join("")+'</nav>'
    +'<div class="me"><div class="who"><b>'+esc(session.usuario)+'</b><span class="badge '+(esAdmin()?"b-pac":"b-warn")+'">'+(esAdmin()?"Administrador":"Consulta")+'</span></div>'
-   +(esAdmin()?'<div class="row"><small style="width:100%">Copia de seguridad</small><button class="btn sm" data-act="exportar">Descargar copia</button><button class="btn sm" data-act="importar">Cargar copia</button><input id="f-import" type="file" accept=".json,application/json" hidden></div>':"")
-   +'<div class="row"><button class="btn sm" data-act="tema">Cambiar tema</button><button class="btn sm" data-act="salir">Salir</button></div></div></aside>';
+   +(esAdmin()?'<div class="row"><small style="width:100%">Copia de seguridad</small><button class="btn sm" data-act="exportar">Descargar copia</button><button class="btn sm" data-act="migrar">Migrar datos locales</button><button class="btn sm" data-act="importar">Cargar copia</button><input id="f-import" type="file" accept=".json,application/json" hidden></div>':"")
+   +'<div class="row"><button class="btn sm" data-act="tema">Cambiar tema</button><button class="btn sm" data-act="actualizar">Actualizar datos</button><button class="btn sm" data-act="salir">Salir</button></div></div></aside>';
 }
 function head(titulo,desc,btn){
   return '<div class="head"><div><h1>'+titulo+'</h1><p>'+desc+'</p></div>'+(btn&&esAdmin()?btn:"")+'</div>'
@@ -388,7 +411,7 @@ function vInicio(){
    +porG.map(x=>'<div class="brow"><span class="mono">'+x[0]+'</span><div class="track"><div class="fill" style="width:'+(x[1]/maxG*100)+'%"></div></div><span class="n">'+x[1]+'</span></div>').join("")+'</div></section></div>'
    +'<div class="grid2"><section class="card"><h2>Médicos por especialidad</h2>'
    +(espA.length?'<div class="bars" style="--lw:130px">'+espA.map(x=>'<div class="brow"><span>'+esc(x[0])+'</span><div class="track"><div class="fill" style="width:'+(x[1]/maxE*100)+'%"></div></div><span class="n">'+x[1]+'</span></div>').join("")+'</div>':'<p class="empty-note">Aún no hay médicos registrados.</p>')+'</section>'
-   +'<section class="card"><h2>Sobre este prototipo</h2><p style="margin:0 0 8px">Centraliza pacientes y médicos con sus datos personales, valida los campos obligatorios y evita registros duplicados por DNI, código de historia y CMP.</p><p style="margin:0" class="muted">Los datos se guardan solo en este navegador. Una implementación real requeriría revisar las normas de privacidad y protección de datos de salud.</p></section></div>';
+   +'<section class="card"><h2>Sobre este prototipo</h2><p style="margin:0 0 8px">Centraliza pacientes y médicos con sus datos personales, valida los campos obligatorios y evita registros duplicados por DNI, código de historia y CMP.</p><p style="margin:0" class="muted">Los datos se guardan en PostgreSQL mediante Supabase. Prototipo académico: utilice únicamente datos ficticios.</p></section></div>';
 }
 const btnA=(act,id,txt,cls)=>'<button class="btn sm '+(cls||"")+'" data-act="'+act+'" data-id="'+id+'">'+txt+'</button>';
 const actCell=(e,d)=>esAdmin()?'<td class="act">'+btnA(e[0],e[1],"Editar")+(d?" "+btnA(d[0],d[1],"Eliminar","danger"):"")+'</td>':"";
@@ -441,7 +464,7 @@ function loginHtml(){
    +'<h1>Ingresar</h1><p class="muted" style="margin:0 0 16px">Acceda con su usuario del consultorio.</p>'
    +campo("usuario","Usuario",{value:""})+campo("clave","Contraseña",{type:"password"})
    +'<p class="err" id="lerr" role="alert" hidden></p><button class="btn primary" style="width:100%" type="submit">Ingresar</button>'
-   +'<div class="demo"><small>Cuentas de prueba</small><div class="row"><button type="button" class="btn sm" data-act="demo" data-u="admin">Administrador</button><button type="button" class="btn sm" data-act="demo" data-u="consulta">Consulta</button></div></div></form></div>';
+   +'<div class="demo"><small>Acceso de usuarios</small><div class="row"><button type="button" class="btn sm" data-act="usuario" data-u="admin">Administrador</button><button type="button" class="btn sm" data-act="usuario" data-u="consulta">Consulta</button></div></div></form></div>';
 }
 function render(){
   const root=$("#app");
@@ -490,22 +513,25 @@ function importarArchivo(input){
   r.onerror=()=>toast("No se pudo leer el archivo.");
   r.readAsText(f);
 }
-document.addEventListener("click",ev=>{
+document.addEventListener("click",async ev=>{
+  if(busy)return;
   if(ev.target.id==="modal"){closeModal();return}
   const b=ev.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,id=+b.dataset.id;
   if(a==="cerrar"){closeModal();return}
-  if(a==="nav"){irA(b.dataset.v);return}
+  if(a==="nav"){busy=true;try{await refreshCloud();irA(b.dataset.v)}catch(e){alert(e.message)}finally{busy=false}return}
   if(a==="tema"){
     const el=document.documentElement;
     const oscuro=el.dataset.theme==="dark"||(!el.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
     el.dataset.theme=oscuro?"light":"dark";try{localStorage.setItem("gc-tema",el.dataset.theme)}catch(e){}return;
   }
-  if(a==="salir"){session=null;render();return}
-  if(a==="demo"){$("#f-usuario").value=b.dataset.u;$("#f-clave").value=USERS[b.dataset.u].clave;$("#f-clave").focus();return}
+  if(a==="salir"){busy=true;try{await window.clinicaCloud.signOut();session=null;db=vacio();closeModal();render()}catch(e){alert(e.message)}finally{busy=false}return}
+  if(a==="usuario"){$("#f-usuario").value=b.dataset.u;$("#f-clave").focus();return}
   if(a==="filtro"){ui.estado=b.dataset.v;render();return}
-  if(!esAdmin())return;
-  if(a==="exportar")exportar();
+  if(a==="actualizar"){busy=true;try{await refreshCloud();render();toast("Datos actualizados")}catch(e){alert(e.message)}finally{busy=false}}
+  else if(!esAdmin())return;
+  else if(a==="migrar"){const d=load();if(!d){toast("No hay registros locales para migrar");return}const e=validarCopia(d);if(e){toast(e);return}if(db.personas.length||db.pacientes.length||db.medicos.length||db.citas.length){toast("La migración requiere una base vacía. No se sobrescribieron datos.");return}confirmar("Migrar registros locales","Se copiarán los datos locales a Supabase. Use solo datos ficticios.","Migrar",()=>{db={...d,demo:false};save();toast("Migración completada")});}
+  else if(a==="exportar")exportar();
   else if(a==="importar"){const i=$("#f-import");if(i)i.click()}
   else if(a==="nuevo-pac")modalPaciente();
   else if(a==="edit-pac")modalPaciente(paciente(id));
@@ -520,38 +546,38 @@ document.addEventListener("click",ev=>{
   else if(a==="reset-demo")confirmar("Restablecer ejemplos","Se reemplazarán todos los datos actuales por los datos de ejemplo.","Restablecer",()=>{db=seed();save();toast("Datos de ejemplo restablecidos")});
   else if(a==="vaciar")confirmar("Vaciar todo","Se borrarán todos los pacientes, médicos y citas.","Vaciar",()=>{db=vacio();save();toast("Sistema vacío")});
 });
-document.addEventListener("submit",ev=>{
+document.addEventListener("submit",async ev=>{
   if(ev.target.id!=="login")return;
-  ev.preventDefault();
-  const u=($("#f-usuario").value||"").trim(),c=$("#f-clave").value||"";
-  const x=USERS[u];
-  if(!x||x.clave!==c){const e=$("#lerr");e.textContent="Usuario o contraseña incorrectos.";e.hidden=false;return}
-  session={usuario:u,rol:x.rol};
-  const h=(location.hash||"").slice(1);ui.view=VISTAS.includes(h)?h:"inicio";
-  render();
+  ev.preventDefault();if(busy)return;busy=true;
+  const u=($("#f-usuario").value||"").trim().toLowerCase(),c=$("#f-clave").value||"";
+  try{await window.clinicaCloud.signIn(u,c);await enterCloud();}
+  catch(err){try{await window.clinicaCloud.signOut()}catch(e){}session=null;db=vacio();render();const e=$("#lerr");e.textContent=err.message||"No se pudo iniciar sesión";e.hidden=false;}
+  finally{busy=false;}
 });
 document.addEventListener("input",ev=>{
   if(ev.target.id!=="q")return;
   ui.q=ev.target.value;const r=filas();
   $("#rows").innerHTML=r.html;$("#count").textContent=r.n+(r.n!==r.total?" de "+r.total:"")+" registros";
 });
-document.addEventListener("change",ev=>{
+document.addEventListener("change",async ev=>{
+  if(busy)return;
   if(ev.target.id==="f-import"){importarArchivo(ev.target);return}
   const s=ev.target.closest("select[data-estado]");if(!s||!esAdmin())return;
   const c=db.citas.find(x=>x.id===+s.dataset.estado);if(!c)return;
-  const prev=c.estado;c.estado=s.value;
+  const before=structuredClone(db);const prev=c.estado;c.estado=s.value;
   const e=c.estado!=="Cancelada"?conflictoCita(c,c.id):"";
   if(e){c.estado=prev;toast(e);render();return}
-  save();toast("Estado actualizado");render();
+  busy=true;save();try{await persist();busy=false;toast("Estado actualizado");render()}catch(err){await recover(before,err)}
 });
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeModal()});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!busy)closeModal()});
 window.addEventListener("hashchange",()=>{
   const h=(location.hash||"").slice(1);
   if(session&&VISTAS.includes(h)&&h!==ui.view){ui.view=h;ui.q="";ui.estado="todas";render()}
 });
 try{const t=localStorage.getItem("gc-tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}
-db=load();if(!db){db=seed();save()}
-render();
+db=vacio();render();
+(async()=>{busy=true;try{if(await window.clinicaCloud.hasSession())await enterCloud()}catch(e){try{await window.clinicaCloud.signOut()}catch(x){}session=null;db=vacio();render();const el=$("#lerr");if(el){el.textContent=e.message;el.hidden=false}}finally{busy=false}})();
+
 })();
 </script>
 </body>
